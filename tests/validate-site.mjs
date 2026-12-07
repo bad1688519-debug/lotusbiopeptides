@@ -1,4 +1,4 @@
-// Dependency-free verification for the Lotus Biotech second-site static storefront.
+// Dependency-free verification for the Lotus Bio second-site static storefront.
 // Run: node tests/validate-site.mjs  (Node.js 20+)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

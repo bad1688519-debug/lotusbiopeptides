@@ -10,12 +10,12 @@
     panel.id = "lotusbio-email-panel";
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
-    panel.setAttribute("aria-label", "Contact Lotus Biotech by email");
+    panel.setAttribute("aria-label", "Contact LotusBio by email");
     panel.innerHTML =
       '<div class="lotusbio-email-backdrop"></div>' +
       '<div class="lotusbio-email-modal">' +
         '<button type="button" class="lotusbio-email-close" aria-label="Close">×</button>' +
-        '<h3>Contact Lotus Biotech by Email</h3>' +
+        '<h3>Contact LotusBio by Email</h3>' +
         '<p class="lotusbio-email-address">info@lotusbio.cn</p>' +
         '<div class="lotusbio-email-actions">' +
           '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=info%40lotusbio.cn" target="_blank" rel="noopener">Open Gmail</a>' +

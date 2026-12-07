@@ -40,7 +40,7 @@
     overlay.innerHTML =
       '<div class="lotusbio-email-modal">' +
         '<button class="lotusbio-email-close" aria-label="Close">&times;</button>' +
-        '<h3>Contact Lotus Biotech by Email</h3>' +
+        '<h3>Contact LotusBio by Email</h3>' +
         '<p>You can email our wholesale team using your preferred email service.</p>' +
         '<div class="lotusbio-email-address">' + EMAIL + '</div>' +
         '<div class="lotusbio-email-actions">' +
