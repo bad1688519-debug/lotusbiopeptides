@@ -1,4 +1,4 @@
-/* Lotus Biotech second-site independent B2B catalog design system.
+/* Lotus Bio second-site independent B2B catalog design system.
    The official manufacturer site is intentionally not affected. */
 :root{--lb-forest:#143c32;--lb-forest-deep:#0d2d27;--lb-mint:#dcece1;--lb-cream:#f7f7f1;--lb-border:#dbe6dd;--lb-copy:#233d35}
 body{background:var(--lb-cream);color:var(--lb-copy)}

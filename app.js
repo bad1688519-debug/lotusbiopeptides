@@ -8,7 +8,7 @@ document.querySelectorAll('form[data-inquiry]').forEach(form => {
     const data = new FormData(form);
     const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements'};
     const body = Object.entries(labels).filter(([key])=>data.has(key)).map(([key,label])=>label+': '+data.get(key)).join('\n');
-    const subject = data.get('request_type') === 'COA documentation request' ? 'Lotus Biotech COA documentation request' : 'Lotus Biotech wholesale inquiry';
+    const subject = data.get('request_type') === 'COA documentation request' ? 'LotusBio COA documentation request' : 'LotusBio wholesale inquiry';
     let panel = form.querySelector('#email-fallback');
     if (!panel) {panel=document.createElement('div');panel.id='email-fallback';form.append(panel);}
     panel.replaceChildren();
@@ -51,7 +51,7 @@ const LOTUSBIO_FAVICON = '/assets/favicon.png';
   icon.href = LOTUSBIO_FAVICON;
 })();
 
-// Use the transparent high-resolution Lotus Biotech logo across shared site chrome.
+// Use the transparent high-resolution LotusBio logo across shared site chrome.
 const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
 (() => {
   document.querySelectorAll('img[src="/assets/logo.jpg"]').forEach((img) => {
@@ -84,8 +84,8 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
   `;
   document.head.append(style);
   const contacts = [
-    {name:'Lotus Biotech Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'},
-    {name:'Lotus Biotech Backup Support', role:'Backup customer service', phone:'+852 6558 1902', number:'85265581902'}
+    {name:'LotusBio Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'},
+    {name:'LotusBio Backup Support', role:'Backup customer service', phone:'+852 6558 1902', number:'85265581902'}
   ];
   function createContacts() {
     const section = document.createElement('section');
@@ -102,7 +102,7 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
       const avatar = document.createElement('img');
       avatar.className = 'lb-support-avatar';
       avatar.src = '/assets/favicon.png';
-      avatar.alt = 'Lotus Biotech logo';
+      avatar.alt = 'LotusBio logo';
       avatar.width = 52;
       avatar.height = 52;
       const identity = document.createElement('div');
@@ -133,7 +133,7 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
 })();
 
 
-// Cross-link the independent catalog with the official Lotus Biotech manufacturer site.
+// Cross-link the independent catalog with the official Lotus Bio manufacturer site.
 // Use one meaningful navigation link instead of duplicating manufacturer content.
 (() => {
   document.querySelectorAll('header nav').forEach(nav => {
@@ -142,7 +142,7 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
     link.href = 'https://lbiopeptides.com/';
     link.textContent = 'Official Website';
     link.rel = 'noopener';
-    link.setAttribute('aria-label', 'Lotus Biotech official manufacturer website');
+    link.setAttribute('aria-label', 'Lotus Bio official manufacturer website');
     nav.append(link);
   });
   document.querySelectorAll('.site-footer').forEach(footer => {
@@ -190,12 +190,12 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
       ? '\nListed price: On request'
       : '\nListed unit price: USD ' + unitPrice.toFixed(2) + ' / box' +
         '\nListed subtotal: USD ' + (unitPrice * validCount).toFixed(2);
-    const body = 'Lotus Biotech business product inquiry\nProduct: ' + product +
+    const body = 'Lotus Bio business product inquiry\nProduct: ' + product +
       '\nSpecification: ' + selector.value +
       '\nQuantity: ' + validCount + ' box(es)' + priceDetails +
       '\nDestination country: [please specify]' +
       '\n\nListed prices exclude freight. This message is a request, not a paid order. Please confirm availability, documentation, shipping feasibility and final pricing.';
-    email.href = 'mailto:info@lotusbio.cn?subject=' + encodeURIComponent('Lotus Biotech product inquiry: ' + product) + '&body=' + encodeURIComponent(body);
+    email.href = 'mailto:info@lotusbio.cn?subject=' + encodeURIComponent('Lotus Bio product inquiry: ' + product) + '&body=' + encodeURIComponent(body);
     whatsapp.href = 'https://wa.me/85292734987?text=' + encodeURIComponent(body);
   }
   selector.addEventListener('change', refresh);

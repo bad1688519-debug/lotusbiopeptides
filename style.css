@@ -20,5 +20,5 @@ select{padding:14px;border:1px solid #d7e1e3;width:100%;background:white}.produc
 
 @media(max-width:850px){.brand img{width:220px}}@media(max-width:520px){.brand img{width:190px}}
 
-/* Transparent high-resolution Lotus Biotech logo */
+/* Transparent high-resolution LotusBio logo */
 .brand img,.site-footer img{height:auto;object-fit:contain;image-rendering:auto}
