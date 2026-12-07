@@ -16,6 +16,7 @@ async function testViewport(label, contextOptions) {
   await page.locator('header nav a[href="https://lbiopeptides.com/"]').waitFor();
   await page.locator('.store-hero').waitFor();
   await page.locator('.store-product-card').first().waitFor();
+  assert.equal(await page.locator('#compare-vial-formats tbody tr').count(),7);
   await page.locator('#home-search').fill('RT30');
   await page.locator('.store-search button').click();
   await page.waitForURL('**/wholesale-peptides/?q=RT30');
@@ -31,6 +32,11 @@ async function testViewport(label, contextOptions) {
   await page.locator('#catalog-search').fill('retatrutide');
   await page.locator('[data-catalog-item]:visible').first().waitFor();
   await page.goto(origin + '/products/retatrutide/', { waitUntil: 'load' });
+  await page.locator('.product-jump-links a[href="#vial-specifications"]').click();
+  await page.waitForURL('**/products/retatrutide/#vial-specifications');
+  assert.ok(await page.locator('#vial-specifications').isVisible());
+  const productWidth=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+  assert.ok(productWidth.document<=productWidth.viewport+4,label+' product horizontal overflow');
   const rt = page.locator('#quote-spec');
   await rt.selectOption({ label: '30 mg × 10 vials · RT30' });
   await page.waitForFunction(() => document.querySelector('#listed-price-display')?.textContent.includes('$182.00'));

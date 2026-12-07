@@ -21,7 +21,9 @@ jobs:
       - name: Install DOM test dependency
         run: npm install --no-save --no-package-lock jsdom@24 playwright@1.56.1
       - name: Test cart and inquiry interactions
-        run: node tests/cart-interaction.mjs
+        run: |
+          node tests/cart-interaction.mjs
+          node tests/catalog-search.mjs
       - name: Install Chromium for browser testing
         run: npx playwright install --with-deps chromium
       - name: Test desktop and mobile storefront
