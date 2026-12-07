@@ -108,3 +108,19 @@ h1,h2,h3{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.045em}h1{line-h
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 [hidden]{display:none!important}
+
+/* Product and catalog navigation: December 2026. */
+.product-jump-links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.product-jump-links a{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid #bac9bd;background:#fff;font-size:13px;font-weight:700;min-height:44px;color:#142e42}
+.product-jump-links a:hover{background:#e5eade}
+.catalog-quick-facts{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:1px;background:#d9dfdc;border:1px solid #d9dfdc;margin:0 0 20px}
+.catalog-quick-facts>div{background:#edf0ea;padding:18px;min-width:0}
+.catalog-quick-facts dt{font-size:11px;color:#53646b;margin-bottom:10px}
+.catalog-quick-facts dd{margin:0;font-size:15px;line-height:1.7;overflow-wrap:anywhere;color:#142e42}
+.format-comparison{padding-top:12px}.format-comparison>p{max-width:850px;line-height:1.8}
+.format-comparison table{min-width:660px}.format-comparison caption{text-align:left;font-size:12px;padding:12px 0;color:#53646b}
+.format-comparison tbody th{background:#e5eade;color:#142e42;width:22%}.format-comparison td{vertical-align:top;line-height:1.7}
+.format-comparison a{text-decoration:underline;text-underline-offset:3px}
+#catalog-clear{margin:12px 0 0;background:#d9f177;color:#102637;border:0}
+.catalog-help-link{font-size:13px;font-weight:700}#vial-specifications,#batch-documents,#build-inquiry{scroll-margin-top:20px}
+@media(max-width:650px){.catalog-quick-facts{grid-template-columns:1fr}.catalog-quick-facts>div{padding:14px 18px}.catalog-quick-facts dt{margin-bottom:5px}.format-comparison{padding-top:12px}.product-jump-links a{flex:1 1 140px;justify-content:center}}
