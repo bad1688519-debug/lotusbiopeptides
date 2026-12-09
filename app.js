@@ -1,12 +1,26 @@
 document.querySelectorAll('form[data-inquiry]').forEach(form => {
   const params = new URLSearchParams(location.search);
-  if (form.elements.product && params.get('product')) form.elements.product.value = params.get('product');
-  if (form.elements.requirements && params.get('report')) form.elements.requirements.value = 'Please confirm the batch documentation associated with Janoshik report #' + params.get('report') + '.';
+  const field = name => form.elements.namedItem(name);
+  const param = name => (params.get(name) || '').slice(0, 2000);
+  if (field('product') && param('product')) field('product').value = [param('product'), param('spec')].filter(Boolean).join(' — ');
+  if (field('quantity') && param('quantity')) field('quantity').value = param('quantity');
+  if (field('country') && param('country')) field('country').value = param('country');
+  const purpose = param('purpose');
+  if (field('request_purpose') && [...field('request_purpose').options].some(o => o.value === purpose)) field('request_purpose').value = purpose;
+  const entry = window.LOTUS_PRODUCT_DOCUMENTS?.[param('product')];
+  if (entry && param('source') === entry.path) {
+    if (field('source_url')) field('source_url').value = 'https://lotusbiopeptides.com' + entry.path;
+    if (field('requirements')) field('requirements').value = (window.lotusDocumentContext?.(param('product'), param('spec')) || '') + '\nPlease confirm the raw-material lot used for the proposed production batch and any available finished-vial documents.';
+  } else if (field('requirements') && param('report')) {
+    field('requirements').value = 'Please confirm the sample identity, laboratory and batch relevance of report reference: ' + param('report') + '.';
+  }
+  if (purpose === 'Small vial for independent testing' && field('requirements')) field('requirements').value += '\nPlease confirm small-vial availability for independent testing, quantity and terms.';
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements'};
+    const labels = {company:'Company / name',email:'Email',country:'Destination country',product:'Product / specification',quantity:'Estimated quantity',frequency:'Purchase frequency',whatsapp:'WhatsApp',requirements:'Requirements',request_purpose:'Request type',source_url:'Product page'};
     const body = Object.entries(labels).filter(([key])=>data.has(key)).map(([key,label])=>label+': '+data.get(key)).join('\n');
     const subject = data.get('request_type') === 'COA documentation request' ? 'LotusBio COA documentation request' : 'LotusBio wholesale inquiry';
     let panel = form.querySelector('#email-fallback');
@@ -14,7 +28,7 @@ document.querySelectorAll('form[data-inquiry]').forEach(form => {
     panel.replaceChildren();
     const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Sending your inquiry…';panel.append(status);
     const email=document.createElement('a');email.className='button';email.textContent='Open email draft';email.href='mailto:info@lotusbio.cn?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    const whatsapp=document.createElement('a');whatsapp.className='button';whatsapp.textContent='Open WhatsApp draft';whatsapp.href='https://wa.me/85292734987?text='+encodeURIComponent(body);whatsapp.target='_blank';whatsapp.rel='noopener';
+    const whatsapp=document.createElement('a');whatsapp.className='button';whatsapp.textContent='Open WhatsApp draft';whatsapp.href='https://wa.me/85265581902?text='+encodeURIComponent(body);whatsapp.target='_blank';whatsapp.rel='noopener';
     const copy=document.createElement('button');copy.type='button';copy.className='button';copy.textContent='Copy inquiry';copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);status.textContent='Copied. Paste into an email to info@lotusbio.cn.';}catch{status.textContent='Copy is unavailable. Use the email or WhatsApp draft, or copy the fields manually.';}};
     panel.append(email,whatsapp,copy);
     const submit=form.querySelector('[type="submit"]');submit.disabled=true;
@@ -84,8 +98,8 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
   `;
   document.head.append(style);
   const contacts = [
-    {name:'LotusBio Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'},
-    {name:'LotusBio Backup Support', role:'Backup customer service', phone:'+852 6558 1902', number:'85265581902'}
+    {name:'LotusBio Support', role:'Customer service', phone:'+852 6558 1902', number:'85265581902'},
+    {name:'LotusBio Support', role:'Customer service', phone:'+852 9273 4987', number:'85292734987'}
   ];
   function createContacts() {
     const section = document.createElement('section');
@@ -158,48 +172,92 @@ const LOTUSBIO_SITE_LOGO = '/assets/logo.png';
 })();
 
 
-// Every product page offers direct Email and WhatsApp inquiries with the selected SKU.
-// The customer remains responsible for sending the pre-filled message in their app.
+// Carry the buyer's current selection into drafts and the two contact forms.
 (() => {
-  const productPanel = document.querySelector('.product-order[data-product]');
+  const panel = document.querySelector('.product-order[data-product]');
   const selector = document.querySelector('#quote-spec');
   const quantity = document.querySelector('#quote-qty');
-  if (!productPanel || !selector || !quantity || productPanel.querySelector('.lb-direct-inquiry')) return;
+  if (!panel || !selector || !quantity) return;
+  const country = document.querySelector('#product-country');
+  const purpose = document.querySelector('#product-purpose');
   const controls = document.createElement('div');
   controls.className = 'lb-direct-inquiry';
   const email = document.createElement('a');
-  email.className = 'button dark';
-  email.textContent = 'Email product inquiry';
+  email.className = 'button dark'; email.textContent = 'Email product inquiry';
+  email.dataset.productEmail = '';
   const whatsapp = document.createElement('a');
-  whatsapp.className = 'button mint';
-  whatsapp.textContent = 'WhatsApp product inquiry';
-  whatsapp.target = '_blank';
-  whatsapp.rel = 'noopener noreferrer';
+  whatsapp.className = 'button mint'; whatsapp.textContent = 'WhatsApp product inquiry';
+  whatsapp.dataset.productWhatsapp = ''; whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer';
   const note = document.createElement('small');
-  note.textContent = 'For business procurement inquiries. Listed prices exclude shipping; final availability and terms are confirmed by our team.';
+  note.textContent = 'Review the draft before sending. Availability, shipping and the documents for your proposed batch require confirmation.';
   controls.append(email, whatsapp, note);
-  productPanel.querySelector('#add-quote')?.after(controls);
+  document.querySelector('#add-quote').after(controls);
   function refresh() {
+    const name = panel.dataset.product;
     const count = Number(quantity.value);
-    const validCount = Number.isInteger(count) && count >= 1 && count <= 100000 ? count : 1;
-    const product = productPanel.dataset.product;
+    const valid = Number.isInteger(count) && count >= 1 && count <= 100000;
     const sku = selector.value.split('·').pop().trim().toUpperCase();
-    const priceMap = window.LOTUS_LISTED_PRICES || {};
-    const unitPrice = Object.prototype.hasOwnProperty.call(priceMap, sku) ? priceMap[sku] : null;
-    const priceDetails = unitPrice === null
-      ? '\nListed price: On request'
-      : '\nListed unit price: USD ' + unitPrice.toFixed(2) + ' / box' +
-        '\nListed subtotal: USD ' + (unitPrice * validCount).toFixed(2);
-    const body = 'Lotus Bio business product inquiry\nProduct: ' + product +
-      '\nSpecification: ' + selector.value +
-      '\nQuantity: ' + validCount + ' box(es)' + priceDetails +
-      '\nDestination country: [please specify]' +
-      '\n\nListed prices exclude freight. This message is a request, not a paid order. Please confirm availability, documentation, shipping feasibility and final pricing.';
-    email.href = 'mailto:info@lotusbio.cn?subject=' + encodeURIComponent('Lotus Bio product inquiry: ' + product) + '&body=' + encodeURIComponent(body);
-    whatsapp.href = 'https://wa.me/85292734987?text=' + encodeURIComponent(body);
+    const price = window.LOTUS_LISTED_PRICES?.[sku];
+    const unit = window.LOTUS_LISTED_PRICE_UNITS?.[sku] === 'unit' ? 'unit' : 'box';
+    const documents = window.lotusDocumentContext?.(name, selector.value) || '';
+    const intent = purpose?.value || 'Product quotation';
+    const priceText = typeof price === 'number' && valid
+      ? '\nListed unit price: USD ' + price.toFixed(2) + ' / ' + unit + '\nListed subtotal: USD ' + (price * count).toFixed(2)
+      : '\nListed price: Please confirm';
+    const body = 'Lotus Bio product inquiry\nProduct: ' + name + '\nSpecification: ' + selector.value +
+      '\nQuantity: ' + (valid ? count : '[enter a valid quantity]') + ' ' + unit + '(s)' + priceText +
+      '\nDestination country: ' + (country?.value.trim() || '[please specify]') + '\nRequest: ' + intent +
+      '\n' + documents + '\nShipping excluded. Please confirm availability, material lot, applicable batch documents and final quotation.' +
+      (intent === 'Small vial for independent testing' ? '\nPlease confirm whether a small vial can be supplied for independent testing and the quantity and terms.' : '');
+    document.querySelectorAll('[data-product-email]').forEach(a => a.href = 'mailto:info@lotusbio.cn?subject=' + encodeURIComponent(name + ' product inquiry') + '&body=' + encodeURIComponent(body));
+    document.querySelectorAll('[data-product-whatsapp]').forEach(a => a.href = 'https://wa.me/85265581902?text=' + encodeURIComponent(body));
+    document.querySelectorAll('[data-selection-request]').forEach(a => {
+      const isCOA = a.hasAttribute('data-coa-request');
+      const params = new URLSearchParams({product:name, spec:selector.value, quantity:valid ? count+' '+unit+'(s)' : '', country:country?.value.trim() || '', purpose:isCOA ? 'Raw-material COA and batch matching' : intent, source:location.pathname});
+      a.href = (isCOA ? '/coas/' : '/wholesale/') + '?' + params.toString() + (isCOA ? '#request-coa' : '#inquiry');
+    });
   }
+  const targets = '[data-selection-request], [data-product-email], [data-product-whatsapp]';
+  document.querySelectorAll(targets).forEach(a => a.addEventListener('click', e => {
+    if (!quantity.reportValidity() || !Number.isInteger(Number(quantity.value))) {
+      e.preventDefault(); document.querySelector('#quote-status').textContent = 'Enter a whole quantity between 1 and 100000.'; quantity.focus();
+    } else refresh();
+  }));
   selector.addEventListener('change', refresh);
   quantity.addEventListener('input', refresh);
+  country?.addEventListener('input', refresh);
+  purpose?.addEventListener('change', refresh);
   document.addEventListener('lotus-prices-ready', refresh);
   refresh();
+})();
+
+// The visible contact buttons beside a form use the same current fields as submission.
+document.querySelectorAll('form[data-inquiry]').forEach(form => {
+  const section = form.closest('section');
+  if (!section) return;
+  const links = [...section.querySelectorAll('a[href^="mailto:info@lotusbio.cn"], a[href^="https://wa.me/"]')];
+  const destinations = new Map(links.map(a => [a, a.href.startsWith('https://wa.me/') ? new URL(a.href).pathname : null]));
+  const refresh = () => {
+    const data = new FormData(form);
+    const labels = {product:'Product / specification',quantity:'Estimated quantity',country:'Destination country',request_purpose:'Request type',company:'Company / name',email:'Reply email',whatsapp:'WhatsApp',requirements:'Requirements',source_url:'Product page'};
+    const body = 'Lotus Bio inquiry\n' + Object.entries(labels).filter(([key]) => data.get(key)).map(([key,label]) => label + ': ' + data.get(key)).join('\n');
+    links.forEach(a => {
+      const number = destinations.get(a);
+      a.href = number ? 'https://wa.me' + number + '?text=' + encodeURIComponent(body) : 'mailto:info@lotusbio.cn?subject=Lotus%20Bio%20inquiry&body=' + encodeURIComponent(body);
+    });
+  };
+  form.addEventListener('input', refresh); form.addEventListener('change', refresh); refresh();
+});
+
+(() => {
+  const input = document.querySelector('#product-report-search');
+  if (!input) return;
+  const cards = [...document.querySelectorAll('[data-report-search]')];
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => { card.hidden = !card.dataset.reportSearch.toLowerCase().includes(query); if (!card.hidden) visible++; });
+    document.querySelector('#product-report-count').textContent = visible + ' products';
+    document.querySelector('#product-report-empty').hidden = visible !== 0;
+  });
 })();

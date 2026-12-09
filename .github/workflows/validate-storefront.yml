@@ -24,6 +24,7 @@ jobs:
         run: |
           node tests/cart-interaction.mjs
           node tests/catalog-search.mjs
+          node tests/inquiry-documents.mjs
       - name: Install Chromium for browser testing
         run: npx playwright install --with-deps chromium
       - name: Test desktop and mobile storefront

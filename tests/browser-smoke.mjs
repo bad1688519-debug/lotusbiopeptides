@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { chromium, devices } from 'playwright';
 
-const browser = await chromium.launch({ headless: true });
-const origin = 'http://127.0.0.1:8765';
+const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_CHANNEL ? {channel:process.env.BROWSER_CHANNEL} : {}) });
+const origin = process.env.TEST_ORIGIN || 'http://127.0.0.1:8765';
 async function testViewport(label, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();

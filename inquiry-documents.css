@@ -1,0 +1,14 @@
+.raw-report-section{margin:48px 0;padding:28px;border:1px solid #d6e6df;border-radius:14px;background:#f4faf7;scroll-margin-top:24px}
+.raw-report-section h2{font-size:clamp(25px,3vw,38px);line-height:1.2}.raw-report-section>p{max-width:85ch}.raw-report-scope{border-left:3px solid #176b4b;padding-left:16px}
+.raw-report-grid,.raw-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}.raw-report-card,.raw-directory-card{padding:22px;background:#fff;border:1px solid #d6e6df;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.raw-report-card h3,.raw-directory-card h3{font-size:21px;line-height:1.35;margin:8px 0 16px}.raw-report-card dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}.raw-report-card dd{margin:0;font-weight:600}.raw-report-card small{display:block;margin-top:12px}.raw-report-card .button{white-space:normal;text-align:center}
+.inquiry-preferences{display:grid;gap:14px;margin:16px 0}.inquiry-preferences label{display:grid;gap:8px}.inquiry-preferences input,.inquiry-preferences select,.directory-search input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #b7ccc3;border-radius:7px;font:inherit;background:white;min-width:0}
+.product-document-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.small-vial-note{font-size:14px;line-height:1.6}.directory-search{display:block;max-width:650px;margin:20px 0}.directory-search input{margin-top:8px}.raw-directory-card[hidden]{display:none}.directory-count{line-height:1.7;max-width:85ch}
+.coa-request form label{display:grid;gap:8px}.coa-request form input,.coa-request form select,.coa-request form textarea{box-sizing:border-box;width:100%;max-width:100%;padding:12px;font:inherit}.raw-report-section a:focus-visible,.raw-directory-card a:focus-visible{outline:3px solid #199b89;outline-offset:4px}
+@media(max-width:650px){.raw-report-grid,.raw-directory-grid{grid-template-columns:1fr}.raw-report-section{padding:18px;margin:32px 0}.raw-report-card{padding:18px}.raw-report-card dl{grid-template-columns:1fr}.raw-report-card dd{margin-bottom:8px}.product-document-actions .button{width:100%;text-align:center}.inquiry-preferences select{font-size:16px}}
+
+.coa-access .coa-hero{display:block;max-width:920px}.coa-access .coa-hero>p{max-width:80ch}.coa-access .coa-hero .actions{margin:24px 0}
+
+.coa-access .coa-hero{display:block;max-width:920px}.coa-access .coa-hero>p{max-width:80ch}.coa-access .coa-hero .actions{margin:24px 0}
+
+.coa-access .coa-hero{display:block;max-width:920px}.coa-access .coa-hero>p{max-width:80ch}.coa-access .coa-hero .actions{margin:24px 0}
