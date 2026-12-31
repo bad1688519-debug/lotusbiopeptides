@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lotusbiopeptides.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://lotusbiopeptides.com/about/</loc><lastmod>2026-10-04</lastmod></url>
+  <url><loc>https://lotusbiopeptides.com/about/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://lotusbiopeptides.com/factory/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://lotusbiopeptides.com/coas/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://lotusbiopeptides.com/custom-packaging-boxes/</loc><lastmod>2026-09-26</lastmod></url>
+  <url><loc>https://lotusbiopeptides.com/custom-packaging-boxes/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://lotusbiopeptides.com/guides/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://lotusbiopeptides.com/guides/coa-verification-guide/</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://lotusbiopeptides.com/guides/wholesale-peptide-supplier-checklist/</loc><lastmod>2026-11-21</lastmod></url>
@@ -79,5 +79,7 @@
   
   
   <url><loc>https://lotusbiopeptides.com/quality/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://lotusbiopeptides.com/company-verification/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://lotusbiopeptides.com/guides/carton-proof-checklist/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
 
